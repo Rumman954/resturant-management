@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Management System - CodeAlpha</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            background: white;
+            padding: 10px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            padding: 12px 20px;
+            background: #f0f0f0;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .tab.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .card h3 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #666;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            margin: 5px;
+            transition: transform 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-danger {
+            background: #dc3545;
+        }
+
+        .btn-success {
+            background: #28a745;
+        }
+
+        .btn-small {
+            padding: 5px 10px;
+            font-size: 12px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status.available {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status.occupied {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .status.reserved {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .alert {
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .alert-danger {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .alert-warning {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .close-btn {
+            float: right;
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        table {
+            width: 100%;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .quantity-input {
+            width: 60px;
+            padding: 5px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🍽️ Restaurant Management System</h1>
+            <p>Manage menu, orders, tables, reservations, and inventory</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab active" onclick="showTab('menu')">Menu</button>
+            <button class="tab" onclick="showTab('orders')">Orders</button>
+            <button class="tab" onclick="showTab('tables')">Tables</button>
+            <button class="tab" onclick="showTab('reservations')">Reservations</button>
+            <button class="tab" onclick="showTab('inventory')">Inventory</button>
+            <button class="tab" onclick="showTab('reports')">Reports</button>
+        </div>
+
+        <!-- Menu Tab -->
+        <div id="menu-tab" class="tab-content active">
+            <div class="card">
+                <h2>Menu Items</h2>
+                <button class="btn" onclick="openMenuModal()">Add Menu Item</button>
+                <div id="menu-container" class="grid" style="margin-top: 20px;"></div>
+            </div>
+        </div>
+
+        <!-- Orders Tab -->
+        <div id="orders-tab" class="tab-content">
+            <div class="card">
+                <h2>Orders</h2>
+                <button class="btn" onclick="openOrderModal()">Create New Order</button>
+                <div id="orders-container" style="margin-top: 20px;"></div>
+            </div>
+        </div>
+
+        <!-- Tables Tab -->
+        <div id="tables-tab" class="tab-content">
+            <div class="card">
+                <h2>Tables</h2>
+                <div id="tables-container" class="grid" style="margin-top: 20px;"></div>
+            </div>
+        </div>
+
+        <!-- Reservations Tab -->
+        <div id="reservations-tab" class="tab-content">
+            <div class="card">
+                <h2>Reservations</h2>
+                <button class="btn" onclick="openReservationModal()">Create Reservation</button>
+                <div id="reservations-container" style="margin-top: 20px;"></div>
+            </div>
+        </div>
+
+        <!-- Inventory Tab -->
+        <div id="inventory-tab" class="tab-content">
+            <div class="card">
+                <h2>Inventory</h2>
+                <button class="btn" onclick="openInventoryModal()">Add Inventory Item</button>
+                <div id="inventory-alerts" style="margin-top: 20px;"></div>
+                <div id="inventory-container" style="margin-top: 20px;"></div>
+            </div>
+        </div>
+
+        <!-- Reports Tab -->
+        <div id="reports-tab" class="tab-content">
+            <div class="card">
+                <h2>Reports</h2>
+                <div id="reports-container" style="margin-top: 20px;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Menu Modal -->
+    <div id="menu-modal" class="modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal('menu-modal')">×</button>
+            <h2>Add Menu Item</h2>
+            <form id="menu-form">
+                <div class="form-group">
+                    <label>Name *</label>
+                    <input type="text" id="menu-name" required>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="menu-description"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Price *</label>
+                    <input type="number" step="0.01" id="menu-price" required>
+                </div>
+                <div class="form-group">
+                    <label>Category *</label>
+                    <select id="menu-category" required>
+                        <option value="Appetizer">Appetizer</option>
+                        <option value="Main Course">Main Course</option>
+                        <option value="Dessert">Dessert</option>
+                        <option value="Beverage">Beverage</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn">Save</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Order Modal -->
+    <div id="order-modal" class="modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal('order-modal')">×</button>
+            <h2>Create Order</h2>
+            <form id="order-form">
+                <div class="form-group">
+                    <label>Table (Optional)</label>
+                    <select id="order-table">
+                        <option value="">No Table</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Customer Name (Optional)</label>
+                    <input type="text" id="order-customer">
+                </div>
+                <div class="form-group">
+                    <label>Select Items</label>
+                    <div id="order-items-list"></div>
+                </div>
+                <div id="selected-items"></div>
+                <button type="submit" class="btn">Create Order</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Reservation Modal -->
+    <div id="reservation-modal" class="modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal('reservation-modal')">×</button>
+            <h2>Create Reservation</h2>
+            <form id="reservation-form">
+                <div class="form-group">
+                    <label>Table *</label>
+                    <select id="reservation-table" required></select>
+                </div>
+                <div class="form-group">
+                    <label>Customer Name *</label>
+                    <input type="text" id="reservation-name" required>
+                </div>
+                <div class="form-group">
+                    <label>Phone *</label>
+                    <input type="tel" id="reservation-phone" required>
+                </div>
+                <div class="form-group">
+                    <label>Reservation Date & Time *</label>
+                    <input type="datetime-local" id="reservation-date" required>
+                </div>
+                <div class="form-group">
+                    <label>Party Size *</label>
+                    <input type="number" id="reservation-party" required min="1">
+                </div>
+                <button type="submit" class="btn">Create Reservation</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Inventory Modal -->
+    <div id="inventory-modal" class="modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal('inventory-modal')">×</button>
+            <h2>Add Inventory Item</h2>
+            <form id="inventory-form">
+                <div class="form-group">
+                    <label>Item Name *</label>
+                    <input type="text" id="inventory-name" required>
+                </div>
+                <div class="form-group">
+                    <label>Quantity *</label>
+                    <input type="number" id="inventory-quantity" required>
+                </div>
+                <div class="form-group">
+                    <label>Unit *</label>
+                    <input type="text" id="inventory-unit" required placeholder="kg, L, etc.">
+                </div>
+                <div class="form-group">
+                    <label>Min Threshold</label>
+                    <input type="number" id="inventory-threshold" value="10">
+                </div>
+                <button type="submit" class="btn">Save</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
